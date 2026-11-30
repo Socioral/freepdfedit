@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to Edit Text in a PDF — A Practical Guide</title>
+<meta name="description" content="A practical guide to editing PDF text: how PDFs store text, why fonts break, what patching does, and how to keep a layout intact while changing words.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://freepdfedit.site/guides/how-to-edit-pdf-text/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free PDF Edit">
+<meta property="og:title" content="How to Edit Text in a PDF — A Practical Guide">
+<meta property="og:description" content="A practical guide to editing PDF text: how PDFs store text, why fonts break, what patching does, and how to keep a layout intact while changing words.">
+<meta property="og:url" content="https://freepdfedit.site/guides/how-to-edit-pdf-text/">
+<meta property="og:image" content="https://freepdfedit.site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Edit Text in a PDF — A Practical Guide">
+<meta name="twitter:description" content="A practical guide to editing PDF text: how PDFs store text, why fonts break, what patching does, and how to keep a layout intact while changing words.">
+<meta name="twitter:image" content="https://freepdfedit.site/og.png">
+<meta name="theme-color" content="#1d6b56">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can I not edit some PDFs at all?","acceptedAnswer":{"@type":"Answer","text":"Because they have no text in them. A scan is a photograph of a page; the words are pixels, not characters. OCR software can add a text layer, or you can cover the area and retype it."}},{"@type":"Question","name":"Why does my line break into pieces when I click it?","acceptedAnswer":{"@type":"Answer","text":"The original was drawn as several runs \u2014 a bold word, a different size, or unusual spacing. A good editor groups them back into one editable line, which is what happens here."}},{"@type":"Question","name":"Is editing a PDF legal?","acceptedAnswer":{"@type":"Answer","text":"Editing your own documents is entirely normal. Altering a document issued by someone else in order to mislead is not, and the rules depend on the document and your jurisdiction."}},{"@type":"Question","name":"Should I edit the PDF or the original file?","acceptedAnswer":{"@type":"Answer","text":"Edit the source document if you have it \u2014 you will get a better result with less effort. PDF editing is for when the source is gone, was never yours, or the change is too small to justify regenerating everything."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freepdfedit.site/"},{"@type":"ListItem","position":2,"name":"How to edit PDF text","item":"https://freepdfedit.site/guides/how-to-edit-pdf-text/"}]}</script>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:#161a21;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#155343}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid #e4e7ec;background:#fff;position:sticky;top:0;z-index:10}
+.topin{max-width:960px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#161a21;font-weight:700;font-size:15px}
+.logo i{width:21px;height:21px;border-radius:5px;background:#1d6b56;color:#fff;display:grid;place-items:center;
+ font-style:normal;font-size:12px;font-weight:700}
+.topnav{margin-left:auto;display:flex;gap:16px;font-size:13.5px}
+.topnav a{color:#4a5261;text-decoration:none}.topnav a:hover{color:#1d6b56}
+.cta{display:inline-block;background:#1d6b56;color:#fff!important;text-decoration:none;font-weight:600;
+ padding:11px 21px;border-radius:7px;font-size:15px}
+.cta:hover{background:#155343}
+.cta.sm{padding:7px 15px;font-size:13.5px}
+h1{font-size:33px;line-height:1.2;letter-spacing:-.022em;margin:34px 0 14px}
+h2{font-size:21px;letter-spacing:-.012em;margin:36px 0 10px}
+h3{font-size:16.5px;margin:24px 0 7px}
+p,li{color:#333a46}
+.lede{font-size:18px;color:#4a5261;margin-bottom:26px}
+.steps{counter-reset:s;padding:0;list-style:none;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;
+ background:#e7f2ee;color:#155343;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.box{background:#f6f8f7;border:1px solid #dfe6e3;border-left:3px solid #1d6b56;border-radius:7px;padding:15px 17px;margin:22px 0}
+.box p:last-child{margin-bottom:0}.box p:first-child{margin-top:0}
+.faq{border-top:1px solid #e4e7ec;margin-top:8px}
+.faq details{border-bottom:1px solid #e4e7ec;padding:13px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"+";color:#1d6b56;font-weight:700;margin-right:9px}
+.faq details[open] summary:before{content:"–"}
+.faq p{margin:9px 0 0;color:#4a5261}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:22px 0}
+.card{border:1px solid #e4e7ec;border-radius:9px;padding:15px 16px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:#1d6b56;background:#fafcfb}
+.card b{display:block;margin-bottom:3px;font-size:15px}
+.card span{font-size:13.5px;color:#6b7280;line-height:1.5}
+.hero{background:linear-gradient(180deg,#f6f8f7,#fff);border-bottom:1px solid #eef1f0;padding-bottom:8px}
+.crumb{font-size:13px;color:#7b8496;margin-top:20px}
+.crumb a{color:#7b8496;text-decoration:none}
+footer{border-top:1px solid #e4e7ec;margin-top:56px;padding:28px 0 42px;font-size:13.5px;color:#6b7280}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:22px;margin-bottom:22px}
+footer b{display:block;color:#161a21;margin-bottom:7px;font-size:13px}
+footer a{display:block;color:#4a5261;text-decoration:none;padding:2px 0}
+footer a:hover{color:#1d6b56}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e9ecf0;vertical-align:top}
+th{background:#f6f8f7;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#4a5261}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:#f1f4f3;padding:1px 5px;border-radius:4px}
+@media(max-width:640px){h1{font-size:27px}.topnav{display:none}}</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/"><i>F</i>Free PDF Edit</a>
+<nav class="topnav">
+<a href="/edit-pdf-text/">Edit text</a><a href="/redact-pdf/">Redact</a>
+<a href="/guides/">Guides</a><a href="/offline/">Offline</a></nav>
+<a class="cta sm" href="/">Open editor</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> › How to edit PDF text</div>
+<h1>How to edit text in a PDF</h1>
+<p class="lede">What is actually happening inside the file when you change a word — and why that explains every quirk you have run into with PDF editors.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</div></div>
+<main class="wrap">
+
+<h2>A PDF is a page, not a document</h2>
+<p>Word processors store meaning: this is a heading, this is a paragraph, these words belong together. A PDF
+stores appearance: put this glyph at this coordinate in this font at this size. That single difference
+explains almost every frustration people have with PDF editing.</p>
+<p>There are no paragraphs to reflow. There is often no space character — words are separated by moving the
+drawing position along instead. Lines are frequently split into many small runs whenever the font, size or
+spacing changes mid-line. A PDF editor's first job is to reassemble those fragments into something a
+person can sensibly click on.</p>
+
+<h2>What editors actually do</h2>
+<p>No mainstream editor rewrites the page's instruction stream in place — it is too fragile. They all do a
+version of the same three-step move:</p>
+<ol class="steps">
+<li>Read the text run and record its exact position, size, angle and colour.</li>
+<li>Cover it with a patch painted in the background colour of that spot.</li>
+<li>Draw the replacement text on the same baseline.</li>
+</ol>
+<p>Done well the join is invisible. Done badly you get the familiar symptoms: a white block where the
+background was grey, a line in the wrong typeface, text squeezed to a smaller size to fit.</p>
+
+<h2>Why the font changes, and how to avoid it</h2>
+<p>Fonts are normally embedded in the PDF, and usually <em>subset</em> — only the glyphs the document
+actually used are included. An editor that ignores this substitutes Helvetica and the line stands out
+immediately.</p>
+<p>The better approach is to extract the embedded font, reuse it, and re-embed it on save. The catch is
+subsetting: if you type a character the document never contained, there is no glyph for it and a fallback
+is unavoidable. A good editor tells you which character caused it rather than silently changing the font.
+There is a longer explanation in <a href="/guides/why-pdf-fonts-change/">why PDF fonts change</a>.</p>
+
+<h2>Keeping the layout intact</h2>
+<p>Replacement text is rarely the same width as what it replaces. You have two options, and the right one
+depends on where the text sits:</p>
+<ul>
+<li><b>Let the line grow.</b> Correct for headings, body text and anything with space to the right.</li>
+<li><b>Condense it back to the original width.</b> Necessary inside table cells and multi-column layouts, where a line that grows will collide with its neighbour.</li>
+</ul>
+
+<h2>Things to check before sending</h2>
+<ul>
+<li>Select all and copy into a text editor — confirms nothing you covered is still readable.</li>
+<li>Print to paper or to PDF — catches text that overflows a cell in a way the screen hid.</li>
+<li>Open it in a second reader. Chrome, Acrobat and Preview handle edge cases differently.</li>
+</ul>
+
+<h2>Questions</h2><div class="faq"><details><summary>Why can I not edit some PDFs at all?</summary><p>Because they have no text in them. A scan is a photograph of a page; the words are pixels, not characters. OCR software can add a text layer, or you can cover the area and retype it.</p></details><details><summary>Why does my line break into pieces when I click it?</summary><p>The original was drawn as several runs — a bold word, a different size, or unusual spacing. A good editor groups them back into one editable line, which is what happens here.</p></details><details><summary>Is editing a PDF legal?</summary><p>Editing your own documents is entirely normal. Altering a document issued by someone else in order to mislead is not, and the rules depend on the document and your jurisdiction.</p></details><details><summary>Should I edit the PDF or the original file?</summary><p>Edit the source document if you have it — you will get a better result with less effort. PDF editing is for when the source is gone, was never yours, or the change is too small to justify regenerating everything.</p></details></div>
+<h2>Start editing</h2>
+<p>The editor opens instantly and runs on your own machine. Nothing is uploaded, and there is no account to create.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>Edit</b>
+<a href="/edit-pdf-text/">Edit PDF text</a><a href="/add-text-to-pdf/">Add text to PDF</a>
+<a href="/remove-text-from-pdf/">Remove text from PDF</a></div>
+<div><b>Markup</b>
+<a href="/highlight-pdf/">Highlight PDF</a><a href="/redact-pdf/">Redact PDF</a>
+<a href="/rotate-delete-pdf-pages/">Rotate &amp; delete pages</a></div>
+<div><b>Learn</b>
+<a href="/guides/">All guides</a><a href="/guides/how-to-edit-pdf-text/">How to edit PDF text</a>
+<a href="/guides/edit-pdf-without-acrobat/">Editing without Acrobat</a>
+<a href="/guides/why-pdf-fonts-change/">Why PDF fonts change</a></div>
+<div><b>Site</b>
+<a href="/">Open the editor</a><a href="/offline/">Offline version</a>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div>
+<p>Free PDF Edit runs entirely in your browser. Files are never uploaded to a server.</p>
+</div></footer>
+</body>
+</html>

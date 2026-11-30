@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offline PDF Editor — One File, No Internet Needed</title>
+<meta name="description" content="Download a single HTML file that edits PDFs with no internet connection, no installer and no admin rights. Works on locked-down office computers.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://freepdfedit.site/offline/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free PDF Edit">
+<meta property="og:title" content="Offline PDF Editor — One File, No Internet Needed">
+<meta property="og:description" content="Download a single HTML file that edits PDFs with no internet connection, no installer and no admin rights. Works on locked-down office computers.">
+<meta property="og:url" content="https://freepdfedit.site/offline/">
+<meta property="og:image" content="https://freepdfedit.site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Offline PDF Editor — One File, No Internet Needed">
+<meta name="twitter:description" content="Download a single HTML file that edits PDFs with no internet connection, no installer and no admin rights. Works on locked-down office computers.">
+<meta name="twitter:image" content="https://freepdfedit.site/og.png">
+<meta name="theme-color" content="#1d6b56">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the offline version expire?","acceptedAnswer":{"@type":"Answer","text":"No. It is a static file. It will keep working for as long as your browser does, with no licence check and no phoning home."}},{"@type":"Question","name":"Is it safe to run a downloaded HTML file?","acceptedAnswer":{"@type":"Answer","text":"It runs in the browser sandbox like any web page, with no access to your system beyond the files you explicitly open. It is not an executable and cannot install anything."}},{"@type":"Question","name":"Can I put it on a company server?","acceptedAnswer":{"@type":"Answer","text":"Yes. Host it on an intranet share and colleagues can open it from there. Nothing needs to reach the internet."}},{"@type":"Question","name":"Why is it 2.6 MB?","acceptedAnswer":{"@type":"Answer","text":"Because the PDF parser, renderer, writer and font toolkit are all embedded in the file. That is the price of not needing a network connection."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freepdfedit.site/"},{"@type":"ListItem","position":2,"name":"Offline version","item":"https://freepdfedit.site/offline/"}]}</script>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:#161a21;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#155343}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid #e4e7ec;background:#fff;position:sticky;top:0;z-index:10}
+.topin{max-width:960px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#161a21;font-weight:700;font-size:15px}
+.logo i{width:21px;height:21px;border-radius:5px;background:#1d6b56;color:#fff;display:grid;place-items:center;
+ font-style:normal;font-size:12px;font-weight:700}
+.topnav{margin-left:auto;display:flex;gap:16px;font-size:13.5px}
+.topnav a{color:#4a5261;text-decoration:none}.topnav a:hover{color:#1d6b56}
+.cta{display:inline-block;background:#1d6b56;color:#fff!important;text-decoration:none;font-weight:600;
+ padding:11px 21px;border-radius:7px;font-size:15px}
+.cta:hover{background:#155343}
+.cta.sm{padding:7px 15px;font-size:13.5px}
+h1{font-size:33px;line-height:1.2;letter-spacing:-.022em;margin:34px 0 14px}
+h2{font-size:21px;letter-spacing:-.012em;margin:36px 0 10px}
+h3{font-size:16.5px;margin:24px 0 7px}
+p,li{color:#333a46}
+.lede{font-size:18px;color:#4a5261;margin-bottom:26px}
+.steps{counter-reset:s;padding:0;list-style:none;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;
+ background:#e7f2ee;color:#155343;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.box{background:#f6f8f7;border:1px solid #dfe6e3;border-left:3px solid #1d6b56;border-radius:7px;padding:15px 17px;margin:22px 0}
+.box p:last-child{margin-bottom:0}.box p:first-child{margin-top:0}
+.faq{border-top:1px solid #e4e7ec;margin-top:8px}
+.faq details{border-bottom:1px solid #e4e7ec;padding:13px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"+";color:#1d6b56;font-weight:700;margin-right:9px}
+.faq details[open] summary:before{content:"–"}
+.faq p{margin:9px 0 0;color:#4a5261}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:22px 0}
+.card{border:1px solid #e4e7ec;border-radius:9px;padding:15px 16px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:#1d6b56;background:#fafcfb}
+.card b{display:block;margin-bottom:3px;font-size:15px}
+.card span{font-size:13.5px;color:#6b7280;line-height:1.5}
+.hero{background:linear-gradient(180deg,#f6f8f7,#fff);border-bottom:1px solid #eef1f0;padding-bottom:8px}
+.crumb{font-size:13px;color:#7b8496;margin-top:20px}
+.crumb a{color:#7b8496;text-decoration:none}
+footer{border-top:1px solid #e4e7ec;margin-top:56px;padding:28px 0 42px;font-size:13.5px;color:#6b7280}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:22px;margin-bottom:22px}
+footer b{display:block;color:#161a21;margin-bottom:7px;font-size:13px}
+footer a{display:block;color:#4a5261;text-decoration:none;padding:2px 0}
+footer a:hover{color:#1d6b56}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e9ecf0;vertical-align:top}
+th{background:#f6f8f7;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#4a5261}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:#f1f4f3;padding:1px 5px;border-radius:4px}
+@media(max-width:640px){h1{font-size:27px}.topnav{display:none}}</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/"><i>F</i>Free PDF Edit</a>
+<nav class="topnav">
+<a href="/edit-pdf-text/">Edit text</a><a href="/redact-pdf/">Redact</a>
+<a href="/guides/">Guides</a><a href="/offline/">Offline</a></nav>
+<a class="cta sm" href="/">Open editor</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> › Offline version</div>
+<h1>The offline PDF editor</h1>
+<p class="lede">One HTML file. Save it, open it in any browser, and edit PDFs with the network switched off. No installer, no admin rights, nothing to approve.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</div></div>
+<main class="wrap">
+
+<p style="margin-bottom:26px"><a class="cta" href="/download/free-pdf-edit-offline.html" download>Download the offline editor (2.6 MB)</a></p>
+
+<h2>Why a single file</h2>
+<p>Plenty of workplaces will not let you install software, and plenty of documents should not be uploaded
+to a website in the first place — contracts, medical records, staff files, anything under a
+confidentiality obligation. A single HTML file sidesteps both problems. There is nothing to install and
+nothing to send anywhere.</p>
+
+<h2>What is inside it</h2>
+<p>The PDF engines are compiled into the file itself rather than loaded from the internet: the parser and
+renderer, the writer, and the font toolkit for embedding typefaces. That is why it is 2.6 MB, and why it
+works with the network cable pulled out.</p>
+
+<h2>Using it</h2>
+<ol class="steps">
+<li>Download the file and keep it wherever you like — desktop, USB stick, a shared drive.</li>
+<li>Double-click it. It opens in your default browser as a normal page.</li>
+<li>Open a PDF, edit it, save. The result lands in your downloads folder.</li>
+</ol>
+
+<div class="box">
+<p><b>It is identical to the web version.</b> Same text editing, same font handling, same markup tools, same
+flatten option. The only difference is where the code comes from.</p>
+</div>
+
+<h2>Sharing it with colleagues</h2>
+<p>Email it, drop it on a network share, or put it on a USB stick. There is no licence key, no activation
+and no per-seat limit. It is a web page, so it does not run as an executable and will not trip the
+software-install policies that block ordinary applications.</p>
+
+<h2>Browser support</h2>
+<p>Chrome, Edge, Firefox, Safari and any recent Chromium-based browser. It needs a browser from roughly the
+last five years and nothing else — no plug-in, no runtime, no Java.</p>
+
+<h2>Questions</h2><div class="faq"><details><summary>Does the offline version expire?</summary><p>No. It is a static file. It will keep working for as long as your browser does, with no licence check and no phoning home.</p></details><details><summary>Is it safe to run a downloaded HTML file?</summary><p>It runs in the browser sandbox like any web page, with no access to your system beyond the files you explicitly open. It is not an executable and cannot install anything.</p></details><details><summary>Can I put it on a company server?</summary><p>Yes. Host it on an intranet share and colleagues can open it from there. Nothing needs to reach the internet.</p></details><details><summary>Why is it 2.6 MB?</summary><p>Because the PDF parser, renderer, writer and font toolkit are all embedded in the file. That is the price of not needing a network connection.</p></details></div>
+<h2>Start editing</h2>
+<p>The editor opens instantly and runs on your own machine. Nothing is uploaded, and there is no account to create.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>Edit</b>
+<a href="/edit-pdf-text/">Edit PDF text</a><a href="/add-text-to-pdf/">Add text to PDF</a>
+<a href="/remove-text-from-pdf/">Remove text from PDF</a></div>
+<div><b>Markup</b>
+<a href="/highlight-pdf/">Highlight PDF</a><a href="/redact-pdf/">Redact PDF</a>
+<a href="/rotate-delete-pdf-pages/">Rotate &amp; delete pages</a></div>
+<div><b>Learn</b>
+<a href="/guides/">All guides</a><a href="/guides/how-to-edit-pdf-text/">How to edit PDF text</a>
+<a href="/guides/edit-pdf-without-acrobat/">Editing without Acrobat</a>
+<a href="/guides/why-pdf-fonts-change/">Why PDF fonts change</a></div>
+<div><b>Site</b>
+<a href="/">Open the editor</a><a href="/offline/">Offline version</a>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div>
+<p>Free PDF Edit runs entirely in your browser. Files are never uploaded to a server.</p>
+</div></footer>
+</body>
+</html>

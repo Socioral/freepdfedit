@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why PDF Fonts Change When You Edit, and How to Stop It</title>
+<meta name="description" content="Why edited PDF text suddenly looks different: embedded fonts, subsetting, and what an editor must do to keep the original typeface.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://freepdfedit.site/guides/why-pdf-fonts-change/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free PDF Edit">
+<meta property="og:title" content="Why PDF Fonts Change When You Edit, and How to Stop It">
+<meta property="og:description" content="Why edited PDF text suddenly looks different: embedded fonts, subsetting, and what an editor must do to keep the original typeface.">
+<meta property="og:url" content="https://freepdfedit.site/guides/why-pdf-fonts-change/">
+<meta property="og:image" content="https://freepdfedit.site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Why PDF Fonts Change When You Edit, and How to Stop It">
+<meta name="twitter:description" content="Why edited PDF text suddenly looks different: embedded fonts, subsetting, and what an editor must do to keep the original typeface.">
+<meta name="twitter:image" content="https://freepdfedit.site/og.png">
+<meta name="theme-color" content="#1d6b56">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does ABCDEF+Arial mean in a font name?","acceptedAnswer":{"@type":"Answer","text":"The six-letter prefix marks a subset. Only the glyphs the document used were embedded, which is why typing a new character can force a font substitution."}},{"@type":"Question","name":"Why does my edited text look slightly wider or narrower?","acceptedAnswer":{"@type":"Answer","text":"A substituted font has different letter widths from the original. Matching the exact typeface is the only way to reproduce the spacing precisely."}},{"@type":"Question","name":"Can I embed a font I bought?","acceptedAnswer":{"@type":"Answer","text":"Technically yes, and this editor lets you load any .ttf or .otf. Whether you are licensed to embed it is a matter for the font licence, and many permit document embedding."}},{"@type":"Question","name":"Why can I not type Hindi into a PDF with a standard font?","acceptedAnswer":{"@type":"Answer","text":"The built-in PDF fonts have no Devanagari glyphs and their encodings cannot represent those characters. A font that contains the script has to be embedded."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freepdfedit.site/"},{"@type":"ListItem","position":2,"name":"Why PDF fonts change","item":"https://freepdfedit.site/guides/why-pdf-fonts-change/"}]}</script>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:#161a21;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#155343}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid #e4e7ec;background:#fff;position:sticky;top:0;z-index:10}
+.topin{max-width:960px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#161a21;font-weight:700;font-size:15px}
+.logo i{width:21px;height:21px;border-radius:5px;background:#1d6b56;color:#fff;display:grid;place-items:center;
+ font-style:normal;font-size:12px;font-weight:700}
+.topnav{margin-left:auto;display:flex;gap:16px;font-size:13.5px}
+.topnav a{color:#4a5261;text-decoration:none}.topnav a:hover{color:#1d6b56}
+.cta{display:inline-block;background:#1d6b56;color:#fff!important;text-decoration:none;font-weight:600;
+ padding:11px 21px;border-radius:7px;font-size:15px}
+.cta:hover{background:#155343}
+.cta.sm{padding:7px 15px;font-size:13.5px}
+h1{font-size:33px;line-height:1.2;letter-spacing:-.022em;margin:34px 0 14px}
+h2{font-size:21px;letter-spacing:-.012em;margin:36px 0 10px}
+h3{font-size:16.5px;margin:24px 0 7px}
+p,li{color:#333a46}
+.lede{font-size:18px;color:#4a5261;margin-bottom:26px}
+.steps{counter-reset:s;padding:0;list-style:none;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;
+ background:#e7f2ee;color:#155343;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.box{background:#f6f8f7;border:1px solid #dfe6e3;border-left:3px solid #1d6b56;border-radius:7px;padding:15px 17px;margin:22px 0}
+.box p:last-child{margin-bottom:0}.box p:first-child{margin-top:0}
+.faq{border-top:1px solid #e4e7ec;margin-top:8px}
+.faq details{border-bottom:1px solid #e4e7ec;padding:13px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"+";color:#1d6b56;font-weight:700;margin-right:9px}
+.faq details[open] summary:before{content:"–"}
+.faq p{margin:9px 0 0;color:#4a5261}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:22px 0}
+.card{border:1px solid #e4e7ec;border-radius:9px;padding:15px 16px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:#1d6b56;background:#fafcfb}
+.card b{display:block;margin-bottom:3px;font-size:15px}
+.card span{font-size:13.5px;color:#6b7280;line-height:1.5}
+.hero{background:linear-gradient(180deg,#f6f8f7,#fff);border-bottom:1px solid #eef1f0;padding-bottom:8px}
+.crumb{font-size:13px;color:#7b8496;margin-top:20px}
+.crumb a{color:#7b8496;text-decoration:none}
+footer{border-top:1px solid #e4e7ec;margin-top:56px;padding:28px 0 42px;font-size:13.5px;color:#6b7280}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:22px;margin-bottom:22px}
+footer b{display:block;color:#161a21;margin-bottom:7px;font-size:13px}
+footer a{display:block;color:#4a5261;text-decoration:none;padding:2px 0}
+footer a:hover{color:#1d6b56}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e9ecf0;vertical-align:top}
+th{background:#f6f8f7;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#4a5261}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:#f1f4f3;padding:1px 5px;border-radius:4px}
+@media(max-width:640px){h1{font-size:27px}.topnav{display:none}}</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/"><i>F</i>Free PDF Edit</a>
+<nav class="topnav">
+<a href="/edit-pdf-text/">Edit text</a><a href="/redact-pdf/">Redact</a>
+<a href="/guides/">Guides</a><a href="/offline/">Offline</a></nav>
+<a class="cta sm" href="/">Open editor</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> › Why PDF fonts change</div>
+<h1>Why PDF fonts change when you edit</h1>
+<p class="lede">You change one word and the whole line looks wrong. Here is the mechanism behind it, and what an editor has to do to avoid it.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</div></div>
+<main class="wrap">
+
+<h2>Fonts live inside the file</h2>
+<p>When a PDF is created, the fonts it uses are normally embedded — the actual font program is copied into
+the document so it displays identically on a machine that has never had that typeface installed. It is one
+of the format's genuinely good ideas and the reason PDFs look the same everywhere.</p>
+
+<h2>Subsetting is where the trouble starts</h2>
+<p>Embedding a whole font would bloat every file, so producers embed a <em>subset</em>: only the glyphs the
+document actually uses. A one-page invoice might carry thirty glyphs out of several hundred. You can spot
+it in the font name — a prefix like <code>ABCDEF+Helvetica</code> means a subset.</p>
+<p>This is fine until someone edits the file. Type a character the document never used and there is simply
+no glyph for it. The editor either draws nothing, draws a wrong shape, or substitutes a different font for
+the whole line.</p>
+
+<h2>What a careless editor does</h2>
+<p>The easy path is to ignore the embedded font entirely and draw everything in one of the fourteen fonts
+built into the PDF format — Helvetica, Times or Courier. It always works, never errors, and always looks
+wrong next to the untouched lines. This is why edited PDFs so often have one line that stands out.</p>
+
+<h2>What a careful editor does</h2>
+<ol class="steps">
+<li>Extract the embedded font program from the file.</li>
+<li>Use it for the on-screen preview, so what you see matches what you will get.</li>
+<li>Check that every character you typed has a glyph in it.</li>
+<li>Re-embed it when saving, so the edited line uses the same typeface as its neighbours.</li>
+<li>Fall back only when it must — and say which character forced the fallback.</li>
+</ol>
+
+<div class="box">
+<p><b>A detail that trips up implementations:</b> in many subsets the space character has no glyph at all,
+because the producer moved the drawing position along instead of drawing a space. An editor that asks the
+font how wide a space is gets a meaningless answer. The width has to be worked out from the document
+itself — the leftover between a line's real width and the sum of its word widths is exactly the space
+advance. Get this wrong and every edited line comes out with visibly wrong word spacing.</p>
+</div>
+
+<h2>What you can do</h2>
+<ul>
+<li><b>Keep edits within the existing character set</b> where you can. Changing a number to another number almost always works, because the digits are already in the subset.</li>
+<li><b>Load the real font</b> if you have it. Any <code>.ttf</code> or <code>.otf</code> can be embedded, which removes the subsetting problem entirely.</li>
+<li><b>Accept the fallback and match it</b> on nearby lines, so the page looks deliberate rather than patched, when the original font is unavailable.</li>
+<li><b>Avoid bold and italic</b> on edited lines unless the file carries those cuts. Faking them means substituting a different font.</li>
+</ul>
+
+<h2>Non-Latin scripts</h2>
+<p>The fourteen built-in PDF fonts cover Latin characters only. Devanagari, Tamil, Bengali, Arabic, Chinese,
+Japanese and Korean cannot be written with them at all — the characters simply cannot be encoded. For
+those, embedding a real font file is not an optimisation, it is the only way the text can exist in the
+document.</p>
+
+<h2>Questions</h2><div class="faq"><details><summary>What does ABCDEF+Arial mean in a font name?</summary><p>The six-letter prefix marks a subset. Only the glyphs the document used were embedded, which is why typing a new character can force a font substitution.</p></details><details><summary>Why does my edited text look slightly wider or narrower?</summary><p>A substituted font has different letter widths from the original. Matching the exact typeface is the only way to reproduce the spacing precisely.</p></details><details><summary>Can I embed a font I bought?</summary><p>Technically yes, and this editor lets you load any .ttf or .otf. Whether you are licensed to embed it is a matter for the font licence, and many permit document embedding.</p></details><details><summary>Why can I not type Hindi into a PDF with a standard font?</summary><p>The built-in PDF fonts have no Devanagari glyphs and their encodings cannot represent those characters. A font that contains the script has to be embedded.</p></details></div>
+<h2>Start editing</h2>
+<p>The editor opens instantly and runs on your own machine. Nothing is uploaded, and there is no account to create.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>Edit</b>
+<a href="/edit-pdf-text/">Edit PDF text</a><a href="/add-text-to-pdf/">Add text to PDF</a>
+<a href="/remove-text-from-pdf/">Remove text from PDF</a></div>
+<div><b>Markup</b>
+<a href="/highlight-pdf/">Highlight PDF</a><a href="/redact-pdf/">Redact PDF</a>
+<a href="/rotate-delete-pdf-pages/">Rotate &amp; delete pages</a></div>
+<div><b>Learn</b>
+<a href="/guides/">All guides</a><a href="/guides/how-to-edit-pdf-text/">How to edit PDF text</a>
+<a href="/guides/edit-pdf-without-acrobat/">Editing without Acrobat</a>
+<a href="/guides/why-pdf-fonts-change/">Why PDF fonts change</a></div>
+<div><b>Site</b>
+<a href="/">Open the editor</a><a href="/offline/">Offline version</a>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div>
+<p>Free PDF Edit runs entirely in your browser. Files are never uploaded to a server.</p>
+</div></footer>
+</body>
+</html>

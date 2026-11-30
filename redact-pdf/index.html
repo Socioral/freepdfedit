@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redact a PDF Properly — Remove Hidden Text for Good</title>
+<meta name="description" content="Black boxes are not redaction. Learn why hidden PDF text is recoverable and how to remove it properly, free and without uploading your file.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://freepdfedit.site/redact-pdf/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Free PDF Edit">
+<meta property="og:title" content="Redact a PDF Properly — Remove Hidden Text for Good">
+<meta property="og:description" content="Black boxes are not redaction. Learn why hidden PDF text is recoverable and how to remove it properly, free and without uploading your file.">
+<meta property="og:url" content="https://freepdfedit.site/redact-pdf/">
+<meta property="og:image" content="https://freepdfedit.site/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Redact a PDF Properly — Remove Hidden Text for Good">
+<meta name="twitter:description" content="Black boxes are not redaction. Learn why hidden PDF text is recoverable and how to remove it properly, free and without uploading your file.">
+<meta name="twitter:image" content="https://freepdfedit.site/og.png">
+<meta name="theme-color" content="#1d6b56">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/site.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is a black rectangle ever enough?","acceptedAnswer":{"@type":"Answer","text":"Only if the text underneath was already removed. On its own, a rectangle is a visual cover and the words remain in the file for anyone who looks."}},{"@type":"Question","name":"Does flattening remove metadata too?","acceptedAnswer":{"@type":"Answer","text":"It removes the page text, because the pages become images. Document metadata such as author and producer is stored separately and should be checked on its own."}},{"@type":"Question","name":"What resolution should I choose?","acceptedAnswer":{"@type":"Answer","text":"150 dpi is comfortable for reading on screen and keeps files reasonable. Choose 300 dpi if the document will be printed or if it contains fine print and small figures."}},{"@type":"Question","name":"Is my file uploaded during redaction?","acceptedAnswer":{"@type":"Answer","text":"No. Everything, including flattening, happens in your browser. A redaction tool that uploads your document to a server is a strange thing to trust, and this one never does."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freepdfedit.site/"},{"@type":"ListItem","position":2,"name":"Redact PDF","item":"https://freepdfedit.site/redact-pdf/"}]}</script>
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+color:#161a21;background:#fff;-webkit-font-smoothing:antialiased}
+a{color:#155343}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+header.top{border-bottom:1px solid #e4e7ec;background:#fff;position:sticky;top:0;z-index:10}
+.topin{max-width:960px;margin:0 auto;padding:11px 22px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:#161a21;font-weight:700;font-size:15px}
+.logo i{width:21px;height:21px;border-radius:5px;background:#1d6b56;color:#fff;display:grid;place-items:center;
+ font-style:normal;font-size:12px;font-weight:700}
+.topnav{margin-left:auto;display:flex;gap:16px;font-size:13.5px}
+.topnav a{color:#4a5261;text-decoration:none}.topnav a:hover{color:#1d6b56}
+.cta{display:inline-block;background:#1d6b56;color:#fff!important;text-decoration:none;font-weight:600;
+ padding:11px 21px;border-radius:7px;font-size:15px}
+.cta:hover{background:#155343}
+.cta.sm{padding:7px 15px;font-size:13.5px}
+h1{font-size:33px;line-height:1.2;letter-spacing:-.022em;margin:34px 0 14px}
+h2{font-size:21px;letter-spacing:-.012em;margin:36px 0 10px}
+h3{font-size:16.5px;margin:24px 0 7px}
+p,li{color:#333a46}
+.lede{font-size:18px;color:#4a5261;margin-bottom:26px}
+.steps{counter-reset:s;padding:0;list-style:none;margin:18px 0}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:13px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:50%;
+ background:#e7f2ee;color:#155343;font-size:12.5px;font-weight:700;display:grid;place-items:center}
+.box{background:#f6f8f7;border:1px solid #dfe6e3;border-left:3px solid #1d6b56;border-radius:7px;padding:15px 17px;margin:22px 0}
+.box p:last-child{margin-bottom:0}.box p:first-child{margin-top:0}
+.faq{border-top:1px solid #e4e7ec;margin-top:8px}
+.faq details{border-bottom:1px solid #e4e7ec;padding:13px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:15.5px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:before{content:"+";color:#1d6b56;font-weight:700;margin-right:9px}
+.faq details[open] summary:before{content:"–"}
+.faq p{margin:9px 0 0;color:#4a5261}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin:22px 0}
+.card{border:1px solid #e4e7ec;border-radius:9px;padding:15px 16px;text-decoration:none;color:inherit;display:block}
+.card:hover{border-color:#1d6b56;background:#fafcfb}
+.card b{display:block;margin-bottom:3px;font-size:15px}
+.card span{font-size:13.5px;color:#6b7280;line-height:1.5}
+.hero{background:linear-gradient(180deg,#f6f8f7,#fff);border-bottom:1px solid #eef1f0;padding-bottom:8px}
+.crumb{font-size:13px;color:#7b8496;margin-top:20px}
+.crumb a{color:#7b8496;text-decoration:none}
+footer{border-top:1px solid #e4e7ec;margin-top:56px;padding:28px 0 42px;font-size:13.5px;color:#6b7280}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:22px;margin-bottom:22px}
+footer b{display:block;color:#161a21;margin-bottom:7px;font-size:13px}
+footer a{display:block;color:#4a5261;text-decoration:none;padding:2px 0}
+footer a:hover{color:#1d6b56}
+table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid #e9ecf0;vertical-align:top}
+th{background:#f6f8f7;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:#4a5261}
+code{font:13px ui-monospace,Menlo,Consolas,monospace;background:#f1f4f3;padding:1px 5px;border-radius:4px}
+@media(max-width:640px){h1{font-size:27px}.topnav{display:none}}</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+<a class="logo" href="/"><i>F</i>Free PDF Edit</a>
+<nav class="topnav">
+<a href="/edit-pdf-text/">Edit text</a><a href="/redact-pdf/">Redact</a>
+<a href="/guides/">Guides</a><a href="/offline/">Offline</a></nav>
+<a class="cta sm" href="/">Open editor</a>
+</div></header>
+<div class="hero"><div class="wrap">
+<div class="crumb"><a href="/">Home</a> › Redact PDF</div>
+<h1>Redact a PDF properly</h1>
+<p class="lede">A black box over a name does not remove the name. Here is what actually happens inside the file, and how to get rid of the text for good.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</div></div>
+<main class="wrap">
+
+<h2>Why black boxes fail</h2>
+<p>Redaction leaks make the news regularly — court filings, government reports and corporate disclosures
+where the covered text was recovered in seconds. The cause is nearly always the same, and it is a
+misunderstanding of how a PDF is put together.</p>
+<p>A PDF holds a list of drawing instructions. Adding a black rectangle appends one more instruction:
+<em>draw a black rectangle here</em>. It does not touch the instruction that says <em>draw the word
+"Sharma" at this coordinate</em>. That instruction is still in the file, still in the reading order, and
+selecting over the black box and copying will paste the text right back out.</p>
+
+<div class="box">
+<p><b>The test anyone can run:</b> open the redacted PDF, select all, copy, and paste into a text editor.
+If the supposedly hidden words appear, the redaction failed. Do this before sending any document you
+believe you have redacted — whatever tool made it.</p>
+</div>
+
+<h2>How to redact properly here</h2>
+<ol class="steps">
+<li>Cover everything sensitive with the <b>Erase</b> tool. Colour does not matter; use black if you want the redaction to be visible as such.</li>
+<li>Also clear any text you edited rather than covered, since the original wording sits under those patches too.</li>
+<li>Press <b>Flatten</b> instead of Save. Choose a resolution — 150 dpi for screen, 300 dpi for print.</li>
+<li>Each page is re-rendered as an image, so the saved file contains only visible pixels. Nothing lies underneath.</li>
+</ol>
+
+<h2>What flattening costs you</h2>
+<table>
+<tr><th></th><th>Normal save</th><th>Flatten</th></tr>
+<tr><td>Text selectable and searchable</td><td>Yes</td><td>No</td></tr>
+<tr><td>Still editable later</td><td>Yes</td><td>No</td></tr>
+<tr><td>Hidden text removed</td><td>No</td><td>Yes</td></tr>
+<tr><td>File size</td><td>Close to the original</td><td>Larger — pages become images</td></tr>
+<tr><td>Screen reader accessible</td><td>Yes</td><td>No</td></tr>
+</table>
+<p>Because flattening removes the text layer, it also removes accessibility. Use it for the version you
+send out, and keep an unflattened copy for your own records.</p>
+
+<h2>What this does not cover</h2>
+<p>Flattening removes page content, and metadata is a separate matter. Author name, creation software and
+similar fields live outside the page and are not rendered, so check them separately if a document is
+going somewhere sensitive. Attachments, embedded files and revision history in the source document are
+likewise beyond the scope of a page-level tool.</p>
+
+<h2>Questions</h2><div class="faq"><details><summary>Is a black rectangle ever enough?</summary><p>Only if the text underneath was already removed. On its own, a rectangle is a visual cover and the words remain in the file for anyone who looks.</p></details><details><summary>Does flattening remove metadata too?</summary><p>It removes the page text, because the pages become images. Document metadata such as author and producer is stored separately and should be checked on its own.</p></details><details><summary>What resolution should I choose?</summary><p>150 dpi is comfortable for reading on screen and keeps files reasonable. Choose 300 dpi if the document will be printed or if it contains fine print and small figures.</p></details><details><summary>Is my file uploaded during redaction?</summary><p>No. Everything, including flattening, happens in your browser. A redaction tool that uploads your document to a server is a strange thing to trust, and this one never does.</p></details></div>
+<h2>Start editing</h2>
+<p>The editor opens instantly and runs on your own machine. Nothing is uploaded, and there is no account to create.</p>
+<p><a class="cta" href="/">Open the editor</a></p>
+</main>
+<footer><div class="wrap">
+<div class="cols">
+<div><b>Edit</b>
+<a href="/edit-pdf-text/">Edit PDF text</a><a href="/add-text-to-pdf/">Add text to PDF</a>
+<a href="/remove-text-from-pdf/">Remove text from PDF</a></div>
+<div><b>Markup</b>
+<a href="/highlight-pdf/">Highlight PDF</a><a href="/redact-pdf/">Redact PDF</a>
+<a href="/rotate-delete-pdf-pages/">Rotate &amp; delete pages</a></div>
+<div><b>Learn</b>
+<a href="/guides/">All guides</a><a href="/guides/how-to-edit-pdf-text/">How to edit PDF text</a>
+<a href="/guides/edit-pdf-without-acrobat/">Editing without Acrobat</a>
+<a href="/guides/why-pdf-fonts-change/">Why PDF fonts change</a></div>
+<div><b>Site</b>
+<a href="/">Open the editor</a><a href="/offline/">Offline version</a>
+<a href="/about/">About</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div>
+</div>
+<p>Free PDF Edit runs entirely in your browser. Files are never uploaded to a server.</p>
+</div></footer>
+</body>
+</html>
